@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Surat Spesial untuk Daffa</title>
+    <style>
+        /* 1. Styling Dasar (Background Meja Kayu) */
+        body {
+            margin: 0;
+            padding: 0;
+            background-image: url('https://www.transparenttextures.com/patterns/wood-pattern.png'), linear-gradient(to bottom right, #8d6e63, #5d4037);
+            background-color: #5d4037;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* 2. Styling Amplop */
+        .envelope {
+            width: 300px;
+            height: 200px;
+            background-color: #ffcdd2;
+            border: 3px solid #e57373;
+            border-radius: 10px;
+            position: absolute;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .envelope-flap {
+            width: 0; height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 100px solid #e57373;
+            position: absolute;
+            top: 0;
+            transform-origin: top;
+            transition: transform 0.5s ease;
+        }
+        
+        .envelope-text {
+            color: #c2185b;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        /* Animasi Buka Amplop */
+        .open-envelope .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .open-envelope {
+            transform: translateY(-100px) scale(0.8);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* 3. Styling Kertas Surat (Kertas Usang) */
+        .letter-content {
+            background-color: #fff9c4;
+            width: 100%;
+            max-width: 400px;
+            height: 85vh;
+            padding: 40px;
+            box-sizing: border-box;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-radius: 15px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -40%) scale(0.9);
+            opacity: 0;
+            transition: transform 0.8s ease, opacity 0.8s ease;
+            transition-delay: 0.3s;
+            overflow-y: auto;
+            line-height: 1.8;
+            color: #5d4037;
+            border: 2px dashed #a1887f;
+            
+            /* Menggunakan flexbox untuk menyusun konten di dalam surat */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Animasi Munculnya Surat */
+        .open-envelope + .letter-content {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        /* 4. Styling Konten Surat */
+        h2 { font-family: 'Great Vibes', cursive; color: #c2185b; margin-top: 0; font-size: 2.5rem;}
+        p { font-size: 1.3rem; }
+        
+        .main-text {
+            /* Ini akan mengisi ruang kosong sampai foto di bawah muncul */
+            flex: 1; 
+        }
+
+        .footer { margin-top: 40px; font-style: italic; text-align: right; font-size: 1.2rem; }
+
+        /* 5. Styling Bagian Foto (Baru) */
+        .photo-section {
+            margin-top: 50px;
+            border-top: 2px solid #a1887f;
+            padding-top: 30px;
+            text-align: center;
+            /* Memastikan foto dan teks berada di paling bawah surat */
+            width: 100%;
+        }
+
+        .special-photo {
+            width: 100%;
+            max-width: 250px; /* Ukuran foto */
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: 5px solid #fff;
+            margin-bottom: 15px;
+        }
+        
+        .photo-description {
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+            color: #6d4c41;
+            font-size: 1.4rem;
+            margin-top: 10px;
+        }
+
+        /* Kelopak Bunga (CSS Art) */
+        .petal {
+            position: absolute;
+            background-color: #f48fb1;
+            border-radius: 50% 0 50% 50%;
+            width: 15px;
+            height: 10px;
+            opacity: 0.7; z-index: 1;
+        }
+        .p1 { top: 10%; left: 15%; transform: rotate(30deg); }
+        .p2 { top: 70%; left: 80%; transform: rotate(120deg); }
+        .p3 { top: 20%; left: 90%; transform: rotate(60deg); }
+        .p4 { top: 85%; left: 10%; transform: rotate(-40deg); }
+        .p5 { top: 40%; left: 5%; }
+
+        /* Font Cantik Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Lato:wght@300&display=swap');
+        .letter-content { font-family: 'Lato', sans-serif; }
+        h2 { font-family: 'Great Vibes', cursive; }
+    </style>
+</head>
+<body>
+
+<div class="petal p1"></div>
+<div class="petal p2"></div>
+<div class="petal p3"></div>
+<div class="petal p4"></div>
+<div class="petal p5"></div>
+
+<!-- Amplop (Diklik untuk membuka) -->
+<div class="envelope" onclick="bukaSurat()">
+    <div class="envelope-flap"></div>
+    <div class="envelope-text">
+        <h3></h3>
+        <p>💌 open here 💌</p>
+    </div>
+</div>
+
+<!-- Kertas Surat (Isi Pesan) -->
+<div class="letter-content">
+    <h2>Hayyiee dappaa gumusshh,</h2>
+    
+    <div class="main-text">
+        <p>
+            hay sayaang, hope u alwayss greatt yaa, ini part 3 ya? wkwkwk, aku bakalan curahin semuanyanyanya disinii yaww sayang. 
+        </p>
+        <p>
+            aku makin sayaang samaa kamuu hihi, tiap hari aku ngerasa makin nyaman dan bener bener ga bisa lepas dari kamu, kamu juga gitu ga?wkwk, bawaannya tuh
+            pengen ngobrol tiap saat tapiiii kadang kita juga kehabisan topik ya ahahaha, belum lagi kita nya kadang sibuk masing masing. tapii walaupun begitu
+            aku tetap ngerasa dicintain kamu, dan aku pun selalu cintainn kamuu sayang.
+        </p>
+        <p>
+            maafin yaa aku suka banget ketidurann, udah ga heran lah yaa wkwk, teruss juga aku kadang sibuk ngoding hehee, maaf yaa kalo kamunya ngerasa ga ditemenin, 
+            semogaa aku bisa nemenin kamu secara real nanti huhuu. akun pengen bareng kamu terus sayang, aku harap hubungan kita yang sekarang tentram terus ya, walaupun ada kalanya dikit dikit bt wkwk, 
+            mana sifat kita 11 12 lagi kalo bt tuh, tapi semoga kita bisa lewatin semuaa apapun yang menimpa kita yaa, aku selalu percayaa sama kamu sayang, tapii maaf yah kadang aku suka aja ovt hehe, ovt karena
+            cuma takut kehilangan kamu lagi untuk yang kedua kalinya, aku takut banget sayang, aku selalu berusaha ngasi treat sebaik mungkin, aku cuma pengen jadi yang terbaik buat kamuu. dan aku takut banget kalo kamu
+            tiba tiba punya perasaan ke orang lainn humm, mungkin kamu juga takut yahh aku pun begitu tapi aku usahainn ga akann sayang, aku keep hati mungil akuu inii buat kamuu ajaa, and i hope u do the same thing yaaw.
+            dan aku harap kamuu tetap menjadii dappa yang aku kenall yaa semoga kamu ga berubah sama sekali, aku sukaa banget sama dappa yang satu ini hehee, tetep jadi dappanya akuu yaa,
+
+        </p>
+        <p>
+            aku ga nyangka tauu ayy, aku ternyata bisa dapetin cowo yang bener bener baik banget ke akuu, bisa mahamin akuu, pokonya kamuu itu bisa banget bikin aku percaya kalo emang beneran ada cowo yang bisa serius dan setulus ituu sama akuu,
+            makasii yaa sayang kamu selalu nunjukin versi terbaik kamu buat aku, dan makasi juga kamu mau berusaha dan effort buat aku dari lamaa, bahkan buat kamu deketin aku ajaa kamu udah effort banget sayang, makasii yaa karena kamu ga nyerah
+            dan makasii tetap mau memilih aku, bahkan untuk yang kedua kalinya kamu tetep memilih aku hihii seneng bangett deh, walaupun kita sempat singgah di orang lain, tapi aku ga merasakan hal yang sama ketika aku sama kamu, dan ternyata
+            kamu juga gitu yah wkwk, terrnyata sama orang baru tuh ga seenak itu, soalnya orang baru kan belum sengerti itu sama kita yah, susah adaptasi sih wkwk. tapi untungnya akuu sama kamuu lagi hihi.
+        </p>
+        <p>
+            kamu harus jaga kesehatan kamu yaa sayang, aku ga pernah ga mikirin kamu, tiap saat aku pasti selaluu mikirin kamuu sayang, bahkan waktu aku belum sama kamu lagi aku juga masih aja sempet mikirin kamu, jujur aku takut kamu ga keurus cewe kamu wkwkwk, kayaa khawatir aja
+            kamu kan suka begadang, aku juga tau kamu suka ngepod atau ngeroko kan, aku sukaa khawatir kamu terlalu over, bahkan aku selalu takut kamu kenapa napa takutt sakit atau apa, entah itu pas kamu berangkat/pulang sekolah aku takut kenapa napa dijalan, pas kamu main basket aku takut kamu cedera, aku banyak takutnya lah
+            apalagi aku gabisa apa apa kan, gabisa ngechat juga wkwk, makanya setelah sama kamu lagii aku beneran mau ngejaga kamuu, aku paling gamau kamu kenapa napa, makanya aku banyak cerewet, banyak larang ini itu, itu bentuk khawatir aku, apalagi begadang sama ngepod tuhh, akuu kurang suka kamu begitu sayang,
+            tapi aku kan gaada hak sepenuhnya buat ngelarang ya, jadi masih hak kamu juga, aku cumaa bisa ngingetin ajaa, pleasee kurangin begadang nya, kurangin ngepod nya, apalagi kamu masi remaja kan, iyaasi remaja tuh kayaa masi pengen nyoba banyak hal, masi pengen enjoyy, tapii kamu harus inget juga kaya gitu tuh
+            akan ada dampak nya buat kamu di masa depan sayang, aku cuma mau kamu selalu sehat dan baik baik ajaa, kann kamuu mauu nemeninn aku sampee tuaaa yakann :), dan satuu lagi, kalo motoran jangann ngebut ngebut dongg, aku jauh sama kamu ih, takut kamu kenapa napa sayang
+            aku bukan negative thinking terus yahh, tapii ya namanya khawatir gituuu, aku kan sayang kamuu, sama hal nya orang tua kamu kalo khawatir kan karena sayang, begitu jugaa akuu, pokoknya mau setiap apapun harus ingatt, harus hati hatii okaayyy??, harus inget diri kamu, inget orang tua, INGAT ALLAH, dan ingatt aku juga hihiw. aiyaa terakhir dehh, harus pinterrr milih teman yaa
+            kalo pun ada temen kamu ngajakin yang sekira nya kurang baik jangaan diikutin yaa, aku tau banget pergaulan cowo zaman sekarang tuh kaya gimanaa akuu takutt aja kamu kebawa arus buruk nya, butt semogaa enggaaa ya.
+            dan aku jugaa, aku pun merasa kalo akhir akhir ini aku ga begitu susah mam kokk heheee, paling waktu itu aja aku ga mood karena faktor haid sama radang, selebihnya aku ga disusah susahin lagi kokk, makasii yaa udah selaluu ingetin akuuu.
+        </p>
+        <p>
+            dan yaaa aku harap semoga bentuk cinta dan kasih sayang kita konsisten terus yaa, yaa walaupun waktu itu aku suka tiba tiba dry suka tiba tiba jutek hehee. aku gamau ngulang lagii kok, aku pengen kamu ngerasa dicintain terus sama aku tanpa harus ada ovt, dan begituupun akuu juga pengen selaluu dicintain kamuu.
+            ingaat yahh, walaupun jauhh, tapi akuu selalu nunggu kabar dari kamuu sayang, sooo kabarii aku teruss yaww. eummm kitaa nahan kangen terus yahh, akuu pengen banget ketemuu huhuu, aku pengenn peluk kamuu, pengen berduaan, pengen sharing sharinggg, pengenn liatinn kamuuu,
+            pengennn ngelakuin apaapun itu bareng kamuuu, humm pengen bangett ayy. yaampunn kapaan yaaaa. mungkin kita disuru nunggu biar nantii kita bisa ketemuu di waktu terbaikkk kali yaa, di waktuu yang paling tepaattt. semogaa sabar nya kitaa adaa bayarannyaa yaaa.
+            pokokknyaa sabar sabarr dann sabarr, dann jangan lupaa berdoaaa jugaa yaa sayang.
+        </p>
+        <p>
+            heuumm kayaanyaa udah banyaak yaah yappingan akunya wkwk, takutt lieurr bacaaa jadi sampe sinii ajaa yaa sayaang. maacii yaaa sudaa dibacaa sampe akhirr inii, btw inii codingan pertama setelah balikan ya? wkwk, sebelum nya aku kasi tapi kita nya belum officially balikan hehe.
+            tapiii isi nya kurang lebih samaa yahhh, sama samaa tulus dari hati akuu buat kamuuu, akuu suka banget ngasi lewat link ginii, karenaa kalo long text biasa di chatt entar kann ketimbun chat lainn, terus susah dicari lagiii, tapii di link inii entarr bisa kamuu baca lagii yahh, 
+            akuuu seneng bangett bisaa bikin beginian buatt kamuuu ihiww.
+            <br>
+            aiyaaa sayang, terimakasiii yaa kamuu udah menjadi laki laki yang terbaik, palingg baikk buat aku setelah ayah aku. aku senang bisaa kenal sama kamuu, aku secintaa ini sama kamuu, makasii yaa udahh ngasi hati kamu yang tulus, makasii kamuu selaluu nujukin sisi yang paling baikk yang kamu punyaa,
+            kamuu dimata akuu laki laki yang hebaattt, setiap hal pencapaian kamuu aku selaluu banggaa sayang, akuu ikut seneng apapun itu buatt kamuu, dann kalo kitaa emang mauu serius yaa hehe, akuu mau banget menunggu kamuu, akuu mau kita jalanin semuanya barengan, kita berjuang sama sama yaa, aku pasti ada buat kamuu, buat support kamuuu,
+            hihiii yuk kitaaa lebih semangatt yaaah.
+        </p>
+        <p>
+            dah dahh, segituu ajaa dari akuu yaaa, sekali lagiii maacii yaa sayangg, maaf buatt segalaa kekurangaan nyaa yaa, akuuu selaluuu sayang sama kamuuuuu, hati aku isinyaa cumaa daffa rizqi ramadhan udah gaada yang lain yang nyempil, udahh akuu lock yahhh, sampee akhir hayatt juga guee lock nihh hahayyy.
+            dahh yaaa sayaangg, maaciiii, andd loveee youuuuuuuuuuu mwahhhhh
+        </p>
+        <div class="footer">
+            always for dappa, <br>
+            <strong>esya</strong>
+        </div>
+    </div>
+    
+</div>
+
+<script>
+    function bukaSurat() {
+        const envelope = document.querySelector('.envelope');
+        envelope.classList.add('open-envelope');
+    }
+</script>
+
+</body>
+</html>
